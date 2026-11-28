@@ -31,6 +31,11 @@ class Settings
         'syllabus_enroll' => 10,
         'syllabus_complete' => 100,
         'syllabus_certificate' => 50,
+        'rosette_entry' => 10,
+        'rosette_place_1' => 100,
+        'rosette_place_2' => 60,
+        'rosette_place_3' => 30,
+        'rosette_award' => 25,
     ];
 
     public function __construct(private readonly SettingsRepositoryInterface $settings)

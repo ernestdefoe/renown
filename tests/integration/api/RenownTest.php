@@ -1215,6 +1215,7 @@ class RenownTest extends TestCase
 
         $this->assertFalse($events->hasListeners('Ernestdefoe\\Syllabus\\Event\\CourseEnrolled'));
         $this->assertFalse($events->hasListeners('Ernestdefoe\\Syllabus\\Event\\CertificateIssued'));
+        $this->assertFalse($events->hasListeners('ErnestDefoe\\Rosette\\Event\\ContestFinalized'), 'nor Rosette\'s while it is off');
     }
 
     // ---------------------------------------------------------------- rank colors

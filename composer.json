@@ -67,7 +67,8 @@
                 "ernestdefoe/buzz",
                 "ernestdefoe/corkboard",
                 "ernestdefoe/panels",
-                "ernestdefoe/syllabus"
+                "ernestdefoe/syllabus",
+                "ernestdefoe/rosette"
             ]
         }
     },
@@ -80,7 +81,11 @@
         "flarum/phpstan": "^2.0",
         "flarum/tags": "^2.0",
         "flarum/testing": "^2.0",
-        "fof/byobu": "^2.0"
+        "fof/byobu": "^2.0",
+        "ernestdefoe/rosette": "^1.0"
+    },
+    "suggest": {
+        "ernestdefoe/rosette": "Contest entries, places and awards earn XP."
     },
     "scripts": {
         "test": [

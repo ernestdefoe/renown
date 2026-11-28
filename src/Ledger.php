@@ -28,10 +28,10 @@ class Ledger
 
     /**
      * Sources the daily XP cap neither limits nor counts. A course is completed
-     * (and its certificate issued) exactly once, so a cap that clipped it would
+     * (and its certificate issued) exactly once, as is a contest's place or award, so a cap that clipped it would
      * lose that XP for good; staff adjustments are never earned.
      */
-    public const OUTSIDE_DAILY_CAP = ['admin', 'syllabus_complete', 'syllabus_certificate'];
+    public const OUTSIDE_DAILY_CAP = ['admin', 'syllabus_complete', 'syllabus_certificate', 'rosette_place', 'rosette_award'];
 
     private const COLUMNS = ['id', 'renown_xp', 'renown_lifetime_xp', 'renown_level', 'renown_prestige'];
 

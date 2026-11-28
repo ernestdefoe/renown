@@ -45,6 +45,11 @@ const SOURCES: { key: string; needs?: string }[] = [
   { key: 'syllabus_enroll', needs: 'ernestdefoe-syllabus' },
   { key: 'syllabus_complete', needs: 'ernestdefoe-syllabus' },
   { key: 'syllabus_certificate', needs: 'ernestdefoe-syllabus' },
+  { key: 'rosette_entry', needs: 'ernestdefoe-rosette' },
+  { key: 'rosette_place_1', needs: 'ernestdefoe-rosette' },
+  { key: 'rosette_place_2', needs: 'ernestdefoe-rosette' },
+  { key: 'rosette_place_3', needs: 'ernestdefoe-rosette' },
+  { key: 'rosette_award', needs: 'ernestdefoe-rosette' },
 ];
 
 const enabled = (id: string): boolean => isExtensionEnabled(id);
