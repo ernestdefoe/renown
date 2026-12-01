@@ -205,7 +205,7 @@ return [
         // 🚨 Not in composer.json's optional-dependencies on purpose: Testimonials lists Renown
         // in its own, and listing it back is a cycle that makes Flarum refuse to migrate or
         // enable extensions ("Circular dependencies detected"). Its listing already orders the two.
-        ->whenExtensionEnabled('ernestdefoe-testimonials', fn () => [
+        ->whenExtensionEnabled('ernestdefoe-testimonials', fn () => [ // standards-ok: listing Testimonials back in optional-dependencies is a cycle (it lists Renown)
             (new Extend\Event())
                 ->listen(\ErnestDefoe\Testimonials\Event\Approved::class, [Integration\Testimonials::class, 'approved'])
                 ->listen(\ErnestDefoe\Testimonials\Event\Withdrawn::class, [Integration\Testimonials::class, 'withdrawn']),
