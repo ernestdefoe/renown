@@ -222,6 +222,9 @@ return [
                 ->listen(\ErnestDefoe\Panels\Event\ChapterRemoved::class, [Integration\Panels::class, 'removed'])
                 ->listen(\ErnestDefoe\Panels\Event\ChapterRead::class, [Integration\Panels::class, 'read']),
         ])
+        // Syllabus and Buzz declare `Ernestdefoe\...` (lower-case d), unlike Renown's own
+        // `ErnestDefoe\...`. Listener names must match exactly; tests/integration/api/BuzzSyllabusTest.php
+        // boots both and fails on any other spelling.
         ->whenExtensionEnabled('ernestdefoe-syllabus', fn () => [
             (new Extend\Event())
                 ->listen(\Ernestdefoe\Syllabus\Event\CourseEnrolled::class, [Integration\Syllabus::class, 'enrolled'])

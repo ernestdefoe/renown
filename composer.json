@@ -82,7 +82,9 @@
         "flarum/tags": "^2.0",
         "flarum/testing": "^2.0",
         "fof/byobu": "^2.0",
-        "ernestdefoe/rosette": "^1.0"
+        "ernestdefoe/rosette": "^1.0",
+        "ernestdefoe/buzz": "^1.1",
+        "ernestdefoe/syllabus": "^1.6"
     },
     "suggest": {
         "ernestdefoe/rosette": "Contest entries, places and awards earn XP."
