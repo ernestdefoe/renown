@@ -4,10 +4,10 @@ namespace ErnestDefoe\Renown\Tests\integration\api;
 
 use Carbon\Carbon;
 use Ernestdefoe\Buzz\Types;
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Event\CourseCompleted;
 use ErnestDefoe\Renown\Integration\Syllabus;
 use ErnestDefoe\Renown\Ledger;
+use Ernestdefoe\Syllabus\Course;
+use Ernestdefoe\Syllabus\Event\CourseCompleted;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
