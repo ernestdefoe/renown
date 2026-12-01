@@ -57,9 +57,10 @@ ernestdefoe-renown:
     notification:
       prestige_ready: "You reached Level 100. Prestige is ready when you are."
       preference: "When I reach Level 100 and can take Prestige"
+    # Buzz translates these on the server and sends finished text; {user} is its parameter.
     buzz:
-      rank: "{user} reached the rank {rank}"
-      prestige: "{user} took Prestige: {tier}"
+      rank: "{user} reached the rank {rank}" # standards-ok: rendered by Buzz on the server (PHP translator), never by the JS translator
+      prestige: "{user} took Prestige: {tier}" # standards-ok: rendered by Buzz on the server (PHP translator), never by the JS translator
     boost:
       title_2: Double XP
       title_3: Triple XP
