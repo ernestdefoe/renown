@@ -13,7 +13,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * GET /api/renown/board?period=all|prestiged|month|week&page=1
+ * GET /api/renown/board?period=all|prestiged|month|week&page=1.
  *
  * All time: prestige, then XP this climb (index on users); Prestiged: the
  * same, prestiged members only. This month / this week: XP earned since the

@@ -156,6 +156,7 @@ class Replay
             if (! $lock->get()) {
                 return;
             }
+
             try {
                 // Read under the lock: a Rebuild or Reset saved meanwhile wins, never this run's old state.
                 $state = $this->state();

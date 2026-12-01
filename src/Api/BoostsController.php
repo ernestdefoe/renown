@@ -14,7 +14,7 @@ use Psr\Http\Message\ServerRequestInterface;
 /**
  * Admins schedule Double XP events.
  * POST /api/renown/boosts {title, multiplier: 2|3, startsAt, endsAt, tagId}
- * DELETE /api/renown/boosts/{id}
+ * DELETE /api/renown/boosts/{id}.
  */
 class BoostsController extends Handler
 {
@@ -31,6 +31,7 @@ class BoostsController extends Handler
         } else {
             $body = self::body($request);
             $multiplier = (int) ($body['multiplier'] ?? 2);
+
             try {
                 $starts = Carbon::parse((string) ($body['startsAt'] ?? ''))->utc();
                 $ends = Carbon::parse((string) ($body['endsAt'] ?? ''))->utc();

@@ -760,6 +760,7 @@ class RenownTest extends TestCase
     public function the_replay_lock_is_released_when_a_change_fails(): void
     {
         $replay = $this->app()->getContainer()->make(Replay::class);
+
         try {
             $replay->locked(fn () => throw new \RuntimeException('boom'));
         } catch (\RuntimeException) {

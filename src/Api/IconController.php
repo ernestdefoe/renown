@@ -55,6 +55,7 @@ class IconController extends Handler
             if (! Icons::isRaster($bytes)) {
                 throw new Refusal('renown_icon_type');
             }
+
             try {
                 $name = $this->icons->put($kind, $step, $bytes);
             } catch (\Throwable) {

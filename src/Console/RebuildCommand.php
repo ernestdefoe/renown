@@ -7,7 +7,7 @@ use Flarum\Console\AbstractCommand;
 use Symfony\Component\Console\Input\InputOption;
 
 /**
- * php flarum renown:rebuild [--fresh]
+ * php flarum renown:rebuild [--fresh].
  *
  * Runs the history replay to the end with a progress line; resumes where the
  * scheduler or the admin page got to. --fresh replays history again with
