@@ -1214,8 +1214,10 @@ class RenownTest extends TestCase
     {
         $events = $this->app()->getContainer()->make('events');
 
-        $this->assertFalse($events->hasListeners('Ernestdefoe\\Syllabus\\Event\\CourseEnrolled'));
-        $this->assertFalse($events->hasListeners('Ernestdefoe\\Syllabus\\Event\\CertificateIssued'));
+        foreach (['ErnestDefoe', 'Ernestdefoe'] as $vendor) { // both spellings: Syllabus was Ernestdefoe\\ before 1.6.2
+            $this->assertFalse($events->hasListeners($vendor.'\\Syllabus\\Event\\CourseEnrolled'));
+            $this->assertFalse($events->hasListeners($vendor.'\\Syllabus\\Event\\CertificateIssued'));
+        }
         $this->assertFalse($events->hasListeners('ErnestDefoe\\Rosette\\Event\\ContestFinalized'), 'nor Rosette\'s while it is off');
     }
 

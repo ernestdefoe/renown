@@ -28,14 +28,14 @@ class Buzz
             return;
         }
 
-        resolve(\Ernestdefoe\Buzz\Recorder::class)->record('renown.rank', $event->user, ['rank' => $this->name('ranks', $rank)], [
+        resolve(\ErnestDefoe\Buzz\Recorder::class)->record('renown.rank', $event->user, ['rank' => $this->name('ranks', $rank)], [
             'route' => ['name' => 'user.renown', 'params' => ['username' => $this->slug($event->user)]],
         ]);
     }
 
     public function prestige(PrestigeTaken $event): void
     {
-        resolve(\Ernestdefoe\Buzz\Recorder::class)->record('renown.prestige', $event->user, ['tier' => $this->name('tiers', $event->tier)], [
+        resolve(\ErnestDefoe\Buzz\Recorder::class)->record('renown.prestige', $event->user, ['tier' => $this->name('tiers', $event->tier)], [
             'route' => ['name' => 'user.renown', 'params' => ['username' => $this->slug($event->user)]],
         ]);
     }

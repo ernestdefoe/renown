@@ -222,14 +222,14 @@ return [
                 ->listen(\ErnestDefoe\Panels\Event\ChapterRemoved::class, [Integration\Panels::class, 'removed'])
                 ->listen(\ErnestDefoe\Panels\Event\ChapterRead::class, [Integration\Panels::class, 'read']),
         ])
-        // Syllabus and Buzz declare `Ernestdefoe\...` (lower-case d), unlike Renown's own
-        // `ErnestDefoe\...`. Listener names must match exactly; tests/integration/api/BuzzSyllabusTest.php
-        // boots both and fails on any other spelling.
+        // Listener names must match the event's class letter for letter: Syllabus declares
+        // `ErnestDefoe\...` from 1.6.2 (it was `Ernestdefoe\...`). tests/integration/api/BuzzSyllabusTest.php
+        // fires the real events.
         ->whenExtensionEnabled('ernestdefoe-syllabus', fn () => [
             (new Extend\Event())
-                ->listen(\Ernestdefoe\Syllabus\Event\CourseEnrolled::class, [Integration\Syllabus::class, 'enrolled'])
-                ->listen(\Ernestdefoe\Syllabus\Event\CourseCompleted::class, [Integration\Syllabus::class, 'completed'])
-                ->listen(\Ernestdefoe\Syllabus\Event\CertificateIssued::class, [Integration\Syllabus::class, 'certified']),
+                ->listen(\ErnestDefoe\Syllabus\Event\CourseEnrolled::class, [Integration\Syllabus::class, 'enrolled'])
+                ->listen(\ErnestDefoe\Syllabus\Event\CourseCompleted::class, [Integration\Syllabus::class, 'completed'])
+                ->listen(\ErnestDefoe\Syllabus\Event\CertificateIssued::class, [Integration\Syllabus::class, 'certified']),
         ])
         ->whenExtensionEnabled('ernestdefoe-rosette', fn () => [
             (new Extend\Event())
@@ -239,7 +239,7 @@ return [
                 ->listen(\ErnestDefoe\Rosette\Event\ContestFinalized::class, [Integration\Rosette::class, 'finalized']),
         ])
         ->whenExtensionEnabled('ernestdefoe-buzz', fn () => [
-            (new \Ernestdefoe\Buzz\Extend\Buzz())
+            (new \ErnestDefoe\Buzz\Extend\Buzz())
                 ->type('renown.rank', 'fas fa-medal', 'ernestdefoe-renown.forum.buzz.rank', ['name' => 'ernestdefoe-renown.admin.buzz.rank'])
                 ->type('renown.prestige', 'fas fa-star', 'ernestdefoe-renown.forum.buzz.prestige', ['name' => 'ernestdefoe-renown.admin.buzz.prestige']),
             (new Extend\Event())
