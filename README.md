@@ -9,6 +9,7 @@ XP levels and prestige for Flarum 2. Members earn XP by taking part and climb **
 - On install, members get the XP their history earned (no caps for history); nobody is moved into Prestige automatically
 - Double XP events, rank name packs (Classic, Military, Fantasy, Sports), your own icons per rank and tier, a color per rank family, group rewards per rank and per tier (optionally kept for good)
 - FoF Badges metrics (level, prestige tier, lifetime XP), Buzz broadcasts, staff XP adjustments with a reason, GDPR export
+- Onramp steps and finishing the journey, and any other extension, through a supported XP API ([below](#for-developers-award-xp-from-your-extension))
 
 ![Rank and emblem beside every post](screenshots/01-posts.png)
 
@@ -35,5 +36,24 @@ composer update ernestdefoe/renown
 php flarum migrate
 php flarum cache:clear
 ```
+
+## For developers: award XP from your extension
+
+Never write Renown's tables: award through `Grants`, which goes through the same ledger as Renown's own XP (the member's level, the rank-up toast, badges). Register your source while Renown is enabled, then award:
+
+```php
+// extend.php
+(new Extend\Conditional())->whenExtensionEnabled('ernestdefoe-renown', fn () => [
+    // One-time awards sit outside the daily cap, or a capped day would lose them for good.
+    (new \ErnestDefoe\Renown\Extend\XpSource('myext_milestone', 'myext.lib.renown_milestone'))->outsideDailyCap(),
+]),
+
+// Anywhere, while Renown is enabled:
+resolve(\ErnestDefoe\Renown\Grants::class)->award($user, 'myext_milestone', $milestoneId, 20);
+```
+
+- A source is lower case `extension_thing`, at most 24 characters, never one of Renown's own. The label is a `lib` translation key of yours, shown on the member's Renown tab.
+- An award is paid once per member, source and subject: asking again pays nothing and returns 0. A Double XP event multiplies it.
+- Available from Renown 1.6.0 (add `"conflict": {"ernestdefoe/renown": "<1.6"}`).
 
 MIT licensed. ☕ [Buy me a coffee](https://buymeacoffee.com/ernestdefoe)

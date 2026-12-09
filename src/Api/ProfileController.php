@@ -6,6 +6,8 @@ use Carbon\Carbon;
 use ErnestDefoe\Renown\Ledger;
 use ErnestDefoe\Renown\Prestige;
 use ErnestDefoe\Renown\Refusal;
+use ErnestDefoe\Renown\XpSources;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Laminas\Diactoros\Response\JsonResponse;
@@ -19,8 +21,11 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 class ProfileController extends Handler
 {
-    public function __construct(private readonly ConnectionInterface $db)
-    {
+    public function __construct(
+        private readonly ConnectionInterface $db,
+        private readonly XpSources $xpSources,
+        private readonly TranslatorInterface $translator,
+    ) {
     }
 
     protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface
@@ -59,9 +64,29 @@ class ProfileController extends Handler
             'position' => $position,
             'emblems' => $emblems,
             'sources' => $sources,
+            'labels' => $this->labels(array_keys($sources)),
             'canPrestige' => $self && Prestige::canTake($user),
             'hidden' => $self ? (bool) $user->getAttribute('renown_hidden') : null,
             'canAdjust' => $actor->can('renown.adjust'),
         ]]);
+    }
+
+    /**
+     * Labels for XP sources other extensions added (Extend\XpSource): Renown's
+     * own are in its forum locale. One whose extension is gone reads as "Other".
+     *
+     * @param list<string> $sources
+     * @return array<string, string>
+     */
+    private function labels(array $sources): array
+    {
+        $labels = [];
+        foreach ($sources as $source) {
+            if (XpSources::valid($source)) {
+                $labels[$source] = $this->translator->trans($this->xpSources->label($source) ?? 'ernestdefoe-renown.lib.source_other');
+            }
+        }
+
+        return $labels;
     }
 }

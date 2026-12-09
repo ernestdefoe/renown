@@ -29,7 +29,8 @@ class Ledger
     /**
      * Sources the daily XP cap neither limits nor counts. A course is completed
      * (and its certificate issued) exactly once, as is a contest's place or award, so a cap that clipped it would
-     * lose that XP for good; staff adjustments are never earned.
+     * lose that XP for good; staff adjustments are never earned. Other extensions add
+     * theirs with Extend\XpSource::outsideDailyCap().
      */
     public const OUTSIDE_DAILY_CAP = ['admin', 'syllabus_complete', 'syllabus_certificate', 'rosette_place', 'rosette_award'];
 
@@ -40,6 +41,7 @@ class Ledger
         private readonly Settings $settings,
         private readonly Boosts $boosts,
         private readonly Dispatcher $events,
+        private readonly XpSources $sources,
     ) {
     }
 
@@ -395,8 +397,9 @@ class Ledger
         }
 
         $cap = $this->settings->int('cap_daily', 300) * $multiplier;
-        if ($cap > 0 && $xp > 0 && ! in_array($source, self::OUTSIDE_DAILY_CAP, true)) {
-            $xp = min($xp, max(0, $cap - (int) $today()->whereNotIn('source', self::OUTSIDE_DAILY_CAP)->sum('xp')));
+        $outside = [...self::OUTSIDE_DAILY_CAP, ...$this->sources->outsideDailyCap()];
+        if ($cap > 0 && $xp > 0 && ! in_array($source, $outside, true)) {
+            $xp = min($xp, max(0, $cap - (int) $today()->whereNotIn('source', $outside)->sum('xp')));
         }
 
         return $xp;

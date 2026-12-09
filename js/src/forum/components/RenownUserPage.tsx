@@ -19,6 +19,7 @@ type Profile = Row & {
   position: number | null;
   emblems: { tier: number; reachedAt: string }[];
   sources: Record<string, number>;
+  labels?: Record<string, string>;
   canPrestige: boolean;
   hidden: boolean | null;
   canAdjust: boolean;
@@ -156,7 +157,7 @@ export default class RenownUserPage extends UserPage {
             <ul className="RenownSources">
               {sources.map(([source, xp]) => (
                 <li className="RenownSources-row">
-                  <span className="RenownSources-label">{t('source.' + source)}</span>
+                  <span className="RenownSources-label">{p.labels?.[source] ?? t('source.' + source)}</span>
                   <span className="RenownSources-bar">
                     <span style={{ width: Math.max(2, (xp / top) * 100) + '%' }} />
                   </span>

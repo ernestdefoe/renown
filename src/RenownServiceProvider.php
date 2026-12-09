@@ -14,6 +14,13 @@ use Flarum\User\User;
  */
 class RenownServiceProvider extends AbstractServiceProvider
 {
+    public function register(): void
+    {
+        // Other extensions' sources, added by Extend\XpSource.
+        $this->container->bind('renown.xp-sources', fn () => []);
+        $this->container->singleton(XpSources::class, fn ($container) => new XpSources($container->make('renown.xp-sources')));
+    }
+
     public function boot(ExtensionManager $extensions): void
     {
         User::saved(function (User $user) {
