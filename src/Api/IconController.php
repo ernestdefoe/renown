@@ -6,6 +6,7 @@ use ErnestDefoe\Renown\Curve;
 use ErnestDefoe\Renown\Icons;
 use ErnestDefoe\Renown\Refusal;
 use ErnestDefoe\Renown\Settings;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -18,8 +19,12 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 class IconController extends Handler
 {
-    public function __construct(private readonly Icons $icons, private readonly Settings $settings)
-    {
+    public function __construct(
+        private readonly Icons $icons,
+        private readonly Settings $settings,
+        TranslatorInterface $translator,
+    ) {
+        parent::__construct($translator);
     }
 
     protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface

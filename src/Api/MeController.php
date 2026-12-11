@@ -4,6 +4,7 @@ namespace ErnestDefoe\Renown\Api;
 
 use ErnestDefoe\Renown\Prestige;
 use ErnestDefoe\Renown\Refusal;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Database\ConnectionInterface;
@@ -18,8 +19,14 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 class MeController extends Handler
 {
-    public function __construct(private readonly Prestige $prestige, private readonly ConnectionInterface $db, private readonly Cache $cache)
-    {
+    public function __construct(
+        private readonly Prestige $prestige,
+        private readonly ConnectionInterface $db,
+        private readonly Cache $cache,
+        private readonly Presenter $presenter,
+        TranslatorInterface $translator,
+    ) {
+        parent::__construct($translator);
     }
 
     protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface
@@ -41,7 +48,7 @@ class MeController extends Handler
             $actor->setAttribute('renown_hidden', $hidden);
         }
 
-        return new JsonResponse(['data' => Presenter::user($actor) + [
+        return new JsonResponse(['data' => $this->presenter->user($actor) + [
             'tier' => $tier ?? null,
             'hidden' => (bool) $actor->getAttribute('renown_hidden'),
             'seen' => self::seen($actor),

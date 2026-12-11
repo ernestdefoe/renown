@@ -17,8 +17,13 @@ use Flarum\User\User;
  */
 class Buzz
 {
-    public function __construct(private readonly Ranks $ranks, private readonly TranslatorInterface $translator)
-    {
+    // Only made inside extend.php's whenExtensionEnabled('ernestdefoe-buzz'), so Buzz's Recorder exists.
+    public function __construct(
+        private readonly Ranks $ranks,
+        private readonly TranslatorInterface $translator,
+        private readonly \ErnestDefoe\Buzz\Recorder $recorder,
+        private readonly SlugManager $slugs,
+    ) {
     }
 
     public function level(LevelChanged $event): void
@@ -28,21 +33,21 @@ class Buzz
             return;
         }
 
-        resolve(\ErnestDefoe\Buzz\Recorder::class)->record('renown.rank', $event->user, ['rank' => $this->name('ranks', $rank)], [
+        $this->recorder->record('renown.rank', $event->user, ['rank' => $this->name('ranks', $rank)], [
             'route' => ['name' => 'user.renown', 'params' => ['username' => $this->slug($event->user)]],
         ]);
     }
 
     public function prestige(PrestigeTaken $event): void
     {
-        resolve(\ErnestDefoe\Buzz\Recorder::class)->record('renown.prestige', $event->user, ['tier' => $this->name('tiers', $event->tier)], [
+        $this->recorder->record('renown.prestige', $event->user, ['tier' => $this->name('tiers', $event->tier)], [
             'route' => ['name' => 'user.renown', 'params' => ['username' => $this->slug($event->user)]],
         ]);
     }
 
     private function slug(User $user): string
     {
-        return resolve(SlugManager::class)->forResource(User::class)->toSlug($user);
+        return $this->slugs->forResource(User::class)->toSlug($user);
     }
 
     private function name(string $kind, int $step): string

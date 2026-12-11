@@ -92,10 +92,16 @@ class Rewards
     /** Take back the groups Renown gave one member (their data erased). */
     public function revokeFor(int $userId): void
     {
-        foreach ($this->db->table('renown_grants')->where('user_id', $userId)->pluck('group_id') as $group) {
-            $this->db->table('group_user')->where('user_id', $userId)->where('group_id', $group)->delete();
+        self::revokeOn($this->db, $userId);
+    }
+
+    /** revokeFor() for callers that cannot have Rewards injected (flarum/gdpr's data types). */
+    public static function revokeOn(ConnectionInterface $db, int $userId): void
+    {
+        foreach ($db->table('renown_grants')->where('user_id', $userId)->pluck('group_id') as $group) {
+            $db->table('group_user')->where('user_id', $userId)->where('group_id', $group)->delete();
         }
-        $this->db->table('renown_grants')->where('user_id', $userId)->delete();
+        $db->table('renown_grants')->where('user_id', $userId)->delete();
     }
 
     /** Take back every group Renown gave (a reset). */

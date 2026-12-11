@@ -25,7 +25,7 @@ class RenownServiceProvider extends AbstractServiceProvider
     {
         User::saved(function (User $user) {
             if ($user->wasChanged('last_seen_at') && (int) $user->getAttribute('renown_day') !== Curve::day()) {
-                resolve(Activity::class)->visited($user);
+                $this->container->make(Activity::class)->visited($user);
             }
         });
 
@@ -34,12 +34,12 @@ class RenownServiceProvider extends AbstractServiceProvider
         // so the save itself is the moment to look.
         Discussion::saved(function (Discussion $discussion) {
             if ($discussion->wasChanged('is_private') && ! $discussion->wasRecentlyCreated) {
-                resolve(Activity::class)->rescope($discussion);
+                $this->container->make(Activity::class)->rescope($discussion);
             }
         });
 
         if ($extensions->isEnabled('ernestdefoe-kudos') && class_exists(\ErnestDefoe\Kudos\Kudos::class)) {
-            \ErnestDefoe\Kudos\Kudos::deleted(fn ($kudos) => resolve(Activity::class)->kudosRemoved((int) $kudos->id));
+            \ErnestDefoe\Kudos\Kudos::deleted(fn ($kudos) => $this->container->make(Activity::class)->kudosRemoved((int) $kudos->id));
         }
     }
 }

@@ -5,6 +5,7 @@ namespace ErnestDefoe\Renown\Api;
 use Carbon\Carbon;
 use ErnestDefoe\Renown\Boosts;
 use ErnestDefoe\Renown\Refusal;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Laminas\Diactoros\Response\JsonResponse;
@@ -18,8 +19,12 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 class BoostsController extends Handler
 {
-    public function __construct(private readonly ConnectionInterface $db, private readonly Boosts $boosts)
-    {
+    public function __construct(
+        private readonly ConnectionInterface $db,
+        private readonly Boosts $boosts,
+        TranslatorInterface $translator,
+    ) {
+        parent::__construct($translator);
     }
 
     protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface

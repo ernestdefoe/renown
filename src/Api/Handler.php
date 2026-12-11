@@ -16,6 +16,10 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 abstract class Handler implements RequestHandlerInterface
 {
+    public function __construct(protected readonly TranslatorInterface $translator)
+    {
+    }
+
     abstract protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface;
 
     public function handle(ServerRequestInterface $request): ResponseInterface
@@ -28,7 +32,7 @@ abstract class Handler implements RequestHandlerInterface
         } catch (Refusal $refusal) {
             // The sentence too, for screens that show the API's message as it is (the admin page).
             $key = 'ernestdefoe-renown.forum.errors.'.$refusal->reason;
-            $detail = resolve(TranslatorInterface::class)->trans($key);
+            $detail = $this->translator->trans($key);
 
             return Errors::make($refusal->status, $refusal->reason, $detail !== $key ? $detail : null);
         }

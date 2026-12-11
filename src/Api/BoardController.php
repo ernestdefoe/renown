@@ -5,6 +5,7 @@ namespace ErnestDefoe\Renown\Api;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use ErnestDefoe\Renown\Ledger;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Database\ConnectionInterface;
@@ -34,8 +35,13 @@ class BoardController extends Handler
     /** Bumped when a member leaves or rejoins the board, so guests never see them a minute late. */
     public const VERSION = 'ernestdefoe-renown.board.version';
 
-    public function __construct(private readonly ConnectionInterface $db, private readonly Cache $cache)
-    {
+    public function __construct(
+        private readonly ConnectionInterface $db,
+        private readonly Cache $cache,
+        private readonly Presenter $presenter,
+        TranslatorInterface $translator,
+    ) {
+        parent::__construct($translator);
     }
 
     protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface
@@ -44,7 +50,7 @@ class BoardController extends Handler
         $offset = ($page - 1) * self::PER_PAGE;
         $period = in_array($p = self::query($request, 'period'), self::PERIODS, true) ? $p : 'all';
         $week = $this->gains(Carbon::now('UTC')->startOfWeek(CarbonInterface::MONDAY), 'week');
-        $me = $page === 1 && ! $actor->isGuest() && ! $actor->getAttribute('renown_hidden') ? Presenter::user($actor) : null;
+        $me = $page === 1 && ! $actor->isGuest() && ! $actor->getAttribute('renown_hidden') ? $this->presenter->user($actor) : null;
 
         if ($period === 'month' || $period === 'week') {
             $top = $period === 'week' ? $week : $this->gains(Carbon::now('UTC')->startOfMonth(), 'month');
@@ -52,7 +58,7 @@ class BoardController extends Handler
             $board = [];
             foreach ($top as $id => $gained) {
                 if ($user = $users->get($id)) {
-                    $board[] = Presenter::user($user) + ['gained' => $gained];
+                    $board[] = $this->presenter->user($user) + ['gained' => $gained];
                 }
             }
             $slice = array_slice($board, $offset, self::PER_PAGE + 1);
@@ -75,7 +81,7 @@ class BoardController extends Handler
                 ->when($period === 'prestiged', fn ($q) => $q->where('renown_prestige', '>', 0))
                 ->orderByDesc('renown_prestige')->orderByDesc('renown_xp')->orderByDesc('id')
                 ->offset($offset)->limit(self::PER_PAGE + 1)
-                ->get()->map(fn (User $user) => Presenter::user($user))->all());
+                ->get()->map(fn (User $user) => $this->presenter->user($user))->all());
 
             if ($me) {
                 $me += $this->standing($actor, $me, $period, array_column(array_slice($slice, 0, self::PER_PAGE), 'id'));
@@ -155,7 +161,7 @@ class BoardController extends Handler
 
         $found = ! $missing ? [] : $this->forGuests($actor, 'rising.'.implode(',', $missing), fn () => User::query()->whereVisibleTo($actor)
             ->whereIn('id', $missing)->where('renown_hidden', false)->get()
-            ->mapWithKeys(fn (User $user) => [$user->id => Presenter::user($user)])->all());
+            ->mapWithKeys(fn (User $user) => [$user->id => $this->presenter->user($user)])->all());
 
         $rising = [];
         foreach ($ids as $id) {

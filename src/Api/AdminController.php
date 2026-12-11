@@ -8,6 +8,7 @@ use ErnestDefoe\Renown\Ledger;
 use ErnestDefoe\Renown\Refusal;
 use ErnestDefoe\Renown\Replay;
 use ErnestDefoe\Renown\Rewards;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Laminas\Diactoros\Response\JsonResponse;
@@ -28,7 +29,9 @@ class AdminController extends Handler
         private readonly Rewards $rewards,
         private readonly Boosts $boosts,
         private readonly ConnectionInterface $db,
+        TranslatorInterface $translator,
     ) {
+        parent::__construct($translator);
     }
 
     protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface

@@ -24,8 +24,10 @@ class ProfileController extends Handler
     public function __construct(
         private readonly ConnectionInterface $db,
         private readonly XpSources $xpSources,
-        private readonly TranslatorInterface $translator,
+        private readonly Presenter $presenter,
+        TranslatorInterface $translator,
     ) {
+        parent::__construct($translator);
     }
 
     protected function respond(ServerRequestInterface $request, User $actor): ResponseInterface
@@ -59,7 +61,7 @@ class ProfileController extends Handler
 
         $self = (int) $actor->id === $id;
 
-        return new JsonResponse(['data' => Presenter::user($user) + [
+        return new JsonResponse(['data' => $this->presenter->user($user) + [
             'week' => $week,
             'position' => $position,
             'emblems' => $emblems,

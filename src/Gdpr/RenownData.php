@@ -30,7 +30,9 @@ class RenownData extends Type
 
     public function export(): ?array
     {
-        $db = resolve('db');
+        // flarum/gdpr builds data types with `new` and fixed arguments, so nothing can be
+        // injected here: the member's own connection is the database.
+        $db = $this->user->getConnection();
         $data = [
             'level' => (int) $this->user->getAttribute('renown_level'),
             'prestige' => (int) $this->user->getAttribute('renown_prestige'),
@@ -51,11 +53,11 @@ class RenownData extends Type
 
     public function delete(): void
     {
-        $db = resolve('db');
+        $db = $this->user->getConnection();
         $db->table(Ledger::TABLE)->where('user_id', $this->user->id)->delete();
         $db->table('renown_prestiges')->where('user_id', $this->user->id)->delete();
         // The groups Renown gave go with the rows that recorded them; the member is back at Level 1.
-        resolve(Rewards::class)->revokeFor((int) $this->user->id);
+        Rewards::revokeOn($db, (int) $this->user->id);
         $db->table('users')->where('id', $this->user->id)->update([
             'renown_xp' => 0, 'renown_lifetime_xp' => 0, 'renown_level' => 1, 'renown_prestige' => 0, 'renown_seen' => 0, 'renown_hidden' => false,
         ]);

@@ -8,14 +8,18 @@ use Flarum\User\User;
 /** A member as Renown's pages show them: name, avatar, and where they stand. */
 final class Presenter
 {
+    public function __construct(private readonly SlugManager $slugs)
+    {
+    }
+
     /** @return array<string, mixed> */
-    public static function user(User $user): array
+    public function user(User $user): array
     {
         return [
             'id' => (int) $user->id,
             'username' => $user->username,
             'displayName' => $user->display_name,
-            'slug' => resolve(SlugManager::class)->forResource(User::class)->toSlug($user),
+            'slug' => $this->slugs->forResource(User::class)->toSlug($user),
             'avatarUrl' => $user->avatar_url,
             'color' => $user->getAttribute('color'),
             'level' => (int) $user->getAttribute('renown_level'),
