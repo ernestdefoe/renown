@@ -49,7 +49,7 @@ html:not(#x-hi) .RenownPostBadge {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    text-align: left;
+    text-align: start;
   }
   .RenownToast-text {
     display: flex;
@@ -261,7 +261,7 @@ html:not(#x-hi) .RenownPodium-place {
 .RenownPodium-insignia {
   position: absolute;
   z-index: 2;
-  right: -14px;
+  inset-inline-end: -14px;
   bottom: -10px;
   line-height: 0;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
@@ -289,7 +289,8 @@ html:not(#x-hi) .RenownPodium-place {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px 3px 4px;
+  padding-block: 3px;
+  padding-inline: 4px 9px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 800;
@@ -358,7 +359,8 @@ html:not(#x-hi) .RenownPodium-place {
   margin: 22px 0 6px;
 }
 html:not(#x-hi) .RenownRising-title {
-  margin: 0 6px 0 0;
+  margin-block: 0;
+  margin-inline: 0 6px;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -376,7 +378,8 @@ html:not(#x-hi) .RenownRising-chip {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  padding: 5px 12px 5px 5px;
+  padding-block: 5px;
+  padding-inline: 5px 12px;
   border-radius: 999px;
   background: var(--body-bg);
   border: 1px solid var(--control-bg);
@@ -463,7 +466,8 @@ html:not(#x-hi) .RenownRow-member {
   gap: 5px;
   flex: none;
   max-width: 100%;
-  padding: 2px 9px 2px 3px;
+  padding-block: 2px;
+  padding-inline: 3px 9px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
@@ -523,7 +527,7 @@ html:not(#x-hi) .RenownRow-member {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  text-align: right;
+  text-align: end;
   b { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--text-color); }
   small { font-size: 12px; color: var(--muted-color); }
 }
@@ -606,7 +610,7 @@ html:not(#x-hi) .RenownYou-link {
   .RenownPodium-img { --size: 56px; font-size: 22px; box-shadow: 0 0 0 3px #0b0f1a, 0 0 0 6px var(--ring), 0 8px 20px rgba(0, 0, 0, 0.45); .is-1 & { --size: 76px; font-size: 30px; } }
   .RenownPodium-halo { inset: -18px; }
   .RenownPodium-spin { inset: -10px; }
-  .RenownPodium-insignia { right: -10px; bottom: -7px; svg, img { width: 28px; height: 28px; } }
+  .RenownPodium-insignia { inset-inline-end: -10px; bottom: -7px; svg, img { width: 28px; height: 28px; } }
   .RenownPodium-avatar { margin-bottom: 10px; }
   .RenownPodium-crown { width: 26px; height: 18px; }
   .RenownPodium-name { font-size: 14px; .is-1 > & { font-size: 15px; } }
@@ -633,7 +637,7 @@ html:not(#x-hi) .RenownYou-link {
   .RenownRow-avatar { --size: 40px; font-size: 16px; }
   .RenownRow-name { font-size: 15px; }
   .RenownRow-tier > span { display: none; }
-  .RenownRow-progress { grid-area: progress; padding-left: 50px; }
+  .RenownRow-progress { grid-area: progress; padding-inline-start: 50px; }
   .RenownBar { height: 6px; }
   .RenownRow-next { margin-top: 4px; font-size: 11px; }
   .RenownRow-trend { grid-area: trend; justify-self: end; align-self: start; padding: 3px 7px; font-size: 11px; &.is-quiet { padding: 3px 0; } }
@@ -813,7 +817,7 @@ html:not(#x-hi) .RenownYou-link {
   }
 }
 .RenownSources-xp {
-  text-align: right;
+  text-align: end;
   color: var(--text-color);
 }
 @media (max-width: 767px) {
@@ -840,7 +844,7 @@ html:not(#x-hi) .RenownYou-link {
   margin-bottom: 16px;
 }
 .RenownPrestigeModal-list {
-  padding-left: 18px;
+  padding-inline-start: 18px;
   color: var(--text-color);
   li {
     margin-bottom: 8px;
